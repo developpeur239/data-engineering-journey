@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bar Pilote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0E7A4F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500;600&display=swap">
+<style>
+/* Mise en page : une colonne type téléphone, barre de navigation fixe en bas, feuilles qui montent du bas */
+:root {
+  --bg: #F3F6F2;
+  --surface: #FFFFFF;
+  --surface-2: #E9EFEA;
+  --ink: #14211A;
+  --muted: #56675E;
+  --line: #D6E0D9;
+  --accent: #0E7A4F;
+  --accent-ink: #FFFFFF;
+  --amber: #C98A00;
+  --amber-soft: #FFF3D1;
+  --red: #C2342A;
+  --red-soft: #FDE6E3;
+  --orange: #C9670F;
+  --orange-soft: #FDEBD8;
+  --ok: #18804F;
+  --ok-soft: #DDF3E6;
+  --shadow: 0 6px 24px rgba(20, 40, 30, .12);
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nav-h: 68px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1512; --surface: #17211C; --surface-2: #1F2B25; --ink: #E7F0EA; --muted: #9DB0A5; --line: #2A3932;
+    --accent: #2DB277; --accent-ink: #06130D; --amber: #F0B629; --amber-soft: #3A2F12; --red: #F0645A; --red-soft: #3B1C1A;
+    --orange: #F0943F; --orange-soft: #3A2716; --ok: #43C584; --ok-soft: #173326; --shadow: 0 6px 24px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1512; --surface: #17211C; --surface-2: #1F2B25; --ink: #E7F0EA; --muted: #9DB0A5; --line: #2A3932;
+  --accent: #2DB277; --accent-ink: #06130D; --amber: #F0B629; --amber-soft: #3A2F12; --red: #F0645A; --red-soft: #3B1C1A;
+  --orange: #F0943F; --orange-soft: #3A2716; --ok: #43C584; --ok-soft: #173326; --shadow: 0 6px 24px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+.app {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px calc(var(--nav-h) + 110px + env(safe-area-inset-bottom, 0px));
+}
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 6px 12px; }
+header.top h1 { font-size: 1.45rem; font-weight: 800; }
+header.top .date { color: var(--muted); font-size: .9rem; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand > div { min-width: 0; }
+.brand h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.banner { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; font-size: .92rem; }
+.banner b { color: var(--ink); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin-bottom: 10px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .dot { display: inline-block; min-width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-left: 6px; vertical-align: middle; }
+
+.label { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+/* Grille de produits */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.prod { position: relative; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 10px 10px; cursor: pointer; text-align: center; display: grid; gap: 2px; transition: transform .08s; min-height: 132px; align-content: start; }
+.prod:active { transform: scale(.96); }
+.prod .emo { font-size: 2.4rem; line-height: 1.1; }
+.prod .nm { font-weight: 600; font-size: .98rem; }
+.prod .px { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+.prod .stk { font-size: .78rem; color: var(--muted); }
+.prod.out { opacity: .55; }
+.prod.out .stk { color: var(--red); font-weight: 600; }
+.prod .qbadge { position: absolute; top: 8px; right: 8px; background: var(--accent); color: var(--accent-ink); min-width: 30px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-weight: 700; padding: 0 8px; }
+
+/* Barre de commande */
+.orderbar { position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); z-index: 20; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-bottom: 8px; pointer-events: none; }
+.orderbar .in { max-width: 740px; margin: 0 auto; background: var(--ink); color: var(--bg); border-radius: 20px; padding: 10px 10px 10px 18px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); pointer-events: auto; }
+.orderbar .tot { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; }
+.orderbar .sub { font-size: .85rem; opacity: .8; }
+.orderbar .grow { flex: 1; min-width: 0; }
+
+/* Boutons */
+.btn { border: 0; border-radius: 16px; padding: 14px 18px; font-weight: 600; cursor: pointer; background: var(--surface-2); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; text-align: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.dark { background: var(--ink); color: var(--bg); }
+.btn.danger { background: var(--red-soft); color: var(--red); }
+.btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+.btn.big { font-size: 1.15rem; min-height: 64px; border-radius: 18px; }
+.btn.small { min-height: 40px; padding: 8px 14px; border-radius: 12px; font-size: .92rem; }
+.btn.block { width: 100%; }
+.btn:focus-visible, .chip:focus-visible, .prod:focus-visible, .navbtn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > .btn { flex: 1 1 140px; }
+.stack { display: grid; gap: 12px; }
+
+/* Cartes et listes */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+.section { margin-top: 22px; display: grid; gap: 10px; }
+.section > h2 { font-size: 1.2rem; }
+.list { display: grid; gap: 8px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
+.item .emo { font-size: 1.9rem; flex: none; width: 44px; text-align: center; }
+.item .body { flex: 1; min-width: 0; }
+.item .t { font-weight: 600; }
+.item .s { color: var(--muted); font-size: .88rem; }
+.item .end { text-align: right; flex: none; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+.bar > i { display: block; height: 100%; border-radius: 4px; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.pill.red { background: var(--red-soft); color: var(--red); }
+.pill.orange { background: var(--orange-soft); color: var(--orange); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.amber { background: var(--amber-soft); color: var(--amber); }
+.pill.grey { background: var(--surface-2); color: var(--muted); }
+
+.advice { border-radius: 18px; padding: 14px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 8px; }
+.advice.red { border-left: 6px solid var(--red); }
+.advice.orange { border-left: 6px solid var(--orange); }
+.advice.ok { border-left: 6px solid var(--ok); }
+.advice .head { display: flex; align-items: center; gap: 10px; }
+.advice .head .emo { font-size: 2rem; }
+.advice .head .nm { font-weight: 600; font-size: 1.05rem; flex: 1; min-width: 0; }
+.advice .buy { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+.advice p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.hero { background: var(--accent); color: var(--accent-ink); border-radius: 22px; padding: 18px; display: grid; gap: 4px; }
+.hero .big { font-family: var(--font-display); font-weight: 800; font-size: 2.3rem; line-height: 1.05; }
+.hero.neg { background: var(--red); color: #fff; }
+
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 12px; }
+.seg button { border: 0; background: transparent; border-radius: 10px; padding: 10px 6px; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+.lines { display: grid; gap: 0; }
+.lines .ln { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.lines .ln:last-child { border-bottom: 0; }
+.lines .ln > :last-child { white-space: nowrap; }
+.lines .ln.total { font-weight: 700; font-size: 1.1rem; border-top: 2px solid var(--ink); border-bottom: 0; }
+.neg-t { color: var(--red); }
+.pos-t { color: var(--ok); }
+
+.acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.actcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 2px; }
+.actcard .emo { font-size: 1.6rem; }
+.acts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.acts.three .actcard { padding: 12px 10px; }
+.acts.three .v { font-size: 1.05rem; }
+.actcard .v { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+
+.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; padding-top: 18px; }
+.chart .col { display: grid; gap: 4px; align-content: end; height: 100%; text-align: center; font-size: .75rem; color: var(--muted); }
+.chart .col .b { background: var(--accent); border-radius: 8px 8px 3px 3px; min-height: 3px; position: relative; }
+.chart .col.today .b { background: var(--amber); }
+.chart .col .b span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: .7rem; color: var(--ink); white-space: nowrap; }
+
+/* Navigation */
+nav.bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+nav.bottom .in { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--nav-h); }
+.navbtn { border: 0; background: transparent; display: grid; place-items: center; align-content: center; gap: 2px; cursor: pointer; color: var(--muted); font-size: .74rem; font-weight: 600; position: relative; }
+.navbtn svg { width: 26px; height: 26px; }
+.navbtn[aria-current="page"] { color: var(--accent); }
+.navbtn[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.navbtn .badge { position: absolute; top: 8px; left: calc(50% + 8px); background: var(--red); color: #fff; font-size: .68rem; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 5px; }
+
+/* Feuille du bas */
+.overlay { position: fixed; inset: 0; background: rgba(5, 12, 9, .5); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg); width: 100%; max-width: 760px; max-height: 92%; overflow-y: auto; border-radius: 24px 24px 0 0; padding-block: 10px calc(20px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 14px; animation: up .18s ease-out; }
+@keyframes up { from { transform: translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .prod { transition: none; } }
+.sheet .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
+.sheet h2 { font-size: 1.35rem; }
+.sheet .shead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.x { border: 0; background: var(--surface-2); width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; flex: none; }
+
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button { width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--surface-2); font-size: 1.5rem; font-weight: 600; cursor: pointer; }
+.qty .n { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.2rem; }
+.qty.big button { width: 60px; height: 60px; font-size: 1.8rem; }
+.qty.big .n { font-size: 1.8rem; min-width: 60px; font-family: var(--font-display); }
+
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input, .field select, .field textarea { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; min-height: 52px; width: 100%; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.field .hint { font-size: .82rem; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.emogrid { display: flex; flex-wrap: wrap; gap: 6px; }
+.emogrid button { width: 48px; height: 48px; font-size: 1.6rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }
+.emogrid button[aria-pressed="true"] { border-color: var(--accent); background: var(--ok-soft); }
+
+.change { text-align: center; padding: 14px; border-radius: 18px; background: var(--ok-soft); color: var(--ok); }
+.change .big { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; }
+.money { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.money button { min-height: 56px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; cursor: pointer; }
+.money button[aria-pressed="true"] { border-color: var(--accent); background: var(--ok-soft); }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 96px + env(safe-area-inset-bottom, 0px)); background: var(--ok); color: #fff; padding: 14px 22px; border-radius: 16px; font-weight: 600; z-index: 80; box-shadow: var(--shadow); max-width: calc(100% - 32px); text-align: center; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+.empty .emo { font-size: 3rem; }
+textarea.backup { min-height: 120px; font-family: ui-monospace, monospace; font-size: .8rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+.confirm { background: var(--red-soft); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3h12l-1.5 8a4.5 4.5 0 0 1-9 0L6 3Z" fill="var(--accent-ink)"/><path d="M12 15.5V20M8 21h8" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1 id="barName">Bar Pilote</h1>
+        <div class="date" id="today"></div>
+      </div>
+    </div>
+  </header>
+  <div id="banner"></div>
+  <main id="view"></main>
+</div>
+<div id="orderbar"></div>
+<nav class="bottom" aria-label="Menu">
+  <div class="in" id="nav"></div>
+</nav>
+<div id="sheet"></div>
+<div id="toast" hidden class="toast"></div>
+
+<script>
+"use strict";
+/* ============ Données de base ============ */
+const KEY = "bar-pilote-v1";
+const DAY = 86400000;
+const CATS = {
+  boisson:    { n: "Boissons",    e: "🍺" },
+  nourriture: { n: "Nourriture",  e: "🍗" },
+  habits:     { n: "Habits",      e: "👕" },
+  bureau:     { n: "Bureautique", e: "🖨️" },
+  autre:      { n: "Autre",       e: "📦" }
+};
+const EMOJIS = ["🍺","🍻","🥤","🧃","🍷","🥃","🍾","💧","🧊","🥂","🍗","🐟","🍢","🍌","🥜","🍞","🍚","🥚","👕","👖","👟","🧢","👗","🖨️","📄","📱","🔋","🚬","🍬","📦"];
+const DEP_MOTIFS = ["Loyer","Courant ENEO","Eau CDE","Salaire","Glace","Transport","Impôts / mairie","Autre"];
+const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const JC = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const F = n => Math.round(n || 0).toLocaleString("fr-FR").replace(/ | /g, " ") + " F";
+const sod = t => { const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return sod(d); };
+const dk = t => { const d = new Date(t); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); };
+
+function sampleProducts() {
+  // Prix indicatifs en FCFA (Cameroun). À corriger dans Réglages.
+  const P = (nom, emoji, cat, vente, prixLot, lot, lotNom, stock, suivi = true) =>
+    ({ id: uid(), nom, emoji, cat, vente, achat: Math.round(prixLot / lot), prixLot, lot, lotNom, stock, suivi });
+  return [
+    P("Castel 65cl", "🍺", "boisson", 650, 6900, 12, "casier", 10),
+    P("33 Export", "🍺", "boisson", 650, 6900, 12, "casier", 34),
+    P("Mützig", "🍻", "boisson", 700, 7400, 12, "casier", 26),
+    P("Guinness", "🍾", "boisson", 1000, 10500, 12, "casier", 9),
+    P("Booster", "🍻", "boisson", 600, 6300, 12, "casier", 40),
+    P("Top Pamplemousse", "🧃", "boisson", 400, 4000, 12, "casier", 22),
+    P("Coca-Cola 33cl", "🥤", "boisson", 500, 9600, 24, "pack", 30),
+    P("Eau minérale 1,5L", "💧", "boisson", 400, 1800, 6, "pack", 8),
+    P("Whisky sachet", "🥃", "boisson", 200, 7200, 48, "carton", 70),
+    P("Vin rouge", "🍷", "boisson", 2500, 10200, 6, "carton", 7),
+    P("Soya (brochette)", "🍢", "nourriture", 200, 120, 1, "pièce", 0, false),
+    P("Poisson braisé", "🐟", "nourriture", 2500, 1500, 1, "pièce", 0, false),
+    P("Plantain braisé", "🍌", "nourriture", 200, 100, 1, "pièce", 0, false),
+    P("T-shirt", "👕", "habits", 3000, 21600, 12, "paquet", 14),
+    P("Casquette", "🧢", "habits", 2000, 12000, 10, "paquet", 6),
+    P("Photocopie", "📄", "bureau", 25, 10, 1, "page", 0, false),
+    P("Impression", "🖨️", "bureau", 100, 40, 1, "page", 0, false),
+    P("Recharge téléphone", "🔋", "bureau", 200, 50, 1, "fois", 0, false)
+  ];
+}
+
+function sampleHistory(products) {
+  // 28 jours de ventes d'exemple, plus fortes le vendredi et le samedi
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const base = { "Castel 65cl": 22, "33 Export": 14, "Mützig": 9, "Guinness": 4, "Booster": 7, "Top Pamplemousse": 8,
+    "Coca-Cola 33cl": 5, "Eau minérale 1,5L": 3, "Whisky sachet": 6, "Vin rouge": 0.25,
+    "Soya (brochette)": 18, "Poisson braisé": 2.5, "Plantain braisé": 10, "T-shirt": 0.35, "Casquette": 0.08,
+    "Photocopie": 35, "Impression": 6, "Recharge téléphone": 4 };
+  const dowF = [1.3, 0.7, 0.75, 0.8, 0.9, 1.6, 1.9];
+  const ventes = [], today = sod(Date.now());
+  for (let d = 28; d >= 0; d--) {
+    const day = addDays(today, -d), dow = new Date(day).getDay();
+    const tickets = d === 0 ? 5 : 14;
+    const daily = products.map(p => {
+      let q = base[p.nom] * dowF[dow] * (0.75 + rnd() * 0.5);
+      if (d === 0) q *= 0.35;
+      return { p, q: Math.floor(q + rnd()) };
+    });
+    for (let k = 0; k < tickets; k++) {
+      const items = [];
+      daily.forEach(x => {
+        const share = Math.floor(x.q / tickets) + (k < x.q % tickets ? 1 : 0);
+        if (share > 0) items.push({ pid: x.p.id, q: share, pv: x.p.vente, pa: x.p.achat });
+      });
+      if (!items.length) continue;
+      const hour = 11 + Math.floor((k / tickets) * 11);
+      const r = rnd();
+      ventes.push({ id: uid(), t: day + hour * 3600000 + Math.floor(rnd() * 3500000), items,
+        mode: r < 0.62 ? "cash" : r < 0.9 ? "momo" : "credit",
+        client: r >= 0.9 ? ["Papa Jean", "Tonton Mbarga", "Ma'a Rose", "Le chauffeur"][Math.floor(rnd() * 4)] : "",
+        paye: r < 0.9 || d > 6 });
+    }
+  }
+  const depenses = [
+    { id: uid(), t: addDays(today, -20) + 9e6, motif: "Loyer", montant: 45000 },
+    { id: uid(), t: addDays(today, -12) + 9e6, motif: "Courant ENEO", montant: 18500 },
+    { id: uid(), t: addDays(today, -5) + 9e6, motif: "Salaire", montant: 30000 },
+    { id: uid(), t: addDays(today, -1) + 9e6, motif: "Glace", montant: 2500 },
+    { id: uid(), t: today + 9e6, motif: "Glace", montant: 2000 }
+  ];
+  return { ventes, depenses };
+}
+
+function freshState(withSample) {
+  const products = sampleProducts();
+  const s = { v: 1, nom: "Chez Mama Bar", sample: withSample, settings: { cycle: 7, delai: 1, tables: 6 },
+    products, ventes: [], achats: [], depenses: [], tables: {} };
+  if (withSample) Object.assign(s, sampleHistory(products));
+  else s.products.forEach(p => p.stock = 0);
+  return s;
+}
+
+let state;
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { state = JSON.parse(raw); return; } } catch (e) {}
+  state = freshState(true);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+load();
+
+const ui = { tab: "vendre", table: "Comptoir", cat: "boisson", period: "jour", sheet: null };
+try { const t = localStorage.getItem(KEY + "-tab"); if (t) ui.tab = t; } catch (e) {}
+
+const prod = id => state.products.find(p => p.id === id);
+const order = () => (state.tables[ui.table] ||= []);
+const orderTotal = o => o.reduce((s, it) => { const p = prod(it.pid); return s + (p ? p.vente * it.q : 0); }, 0);
+const orderCount = o => o.reduce((s, it) => s + it.q, 0);
+
+function lotText(p, q) {
+  if (!p.suivi) return "";
+  const u = p.cat === "boisson" ? "bouteille" : "pièce";
+  if (p.lot > 1 && q >= p.lot) {
+    const l = Math.floor(q / p.lot), r = q % p.lot;
+    return `${l} ${p.lotNom}${l > 1 && !p.lotNom.endsWith("s") ? "s" : ""}${r ? " + " + r : ""}`;
+  }
+  return `${q} ${u}${q > 1 ? "s" : ""}`;
+}
+
+/* ============ Prévisions : ce qu'il faut acheter ============ */
+function history() {
+  const today = sod(Date.now());
+  const first = state.ventes.length ? sod(Math.min(...state.ventes.map(v => v.t))) : today;
+  const start = Math.max(first, addDays(today, -28));
+  const perPid = {}, soldToday = {};
+  for (const v of state.ventes) {
+    if (v.t < start) continue;
+    const isToday = v.t >= today;
+    for (const it of v.items) {
+      if (isToday) { soldToday[it.pid] = (soldToday[it.pid] || 0) + it.q; continue; }
+      const dow = new Date(v.t).getDay();
+      (perPid[it.pid] ||= [0,0,0,0,0,0,0])[dow] += it.q;
+    }
+  }
+  const cnt = [0,0,0,0,0,0,0];
+  let days = 0;
+  for (let d = start; d < today; d = addDays(d, 1)) { cnt[new Date(d).getDay()]++; days++; }
+  return { perPid, soldToday, cnt, days, today };
+}
+
+function forecast(p, H) {
+  const sums = H.perPid[p.id] || [0,0,0,0,0,0,0];
+  const sold = H.soldToday[p.id] || 0;
+  let avg, dow;
+  if (H.days === 0) { avg = sold; dow = Array(7).fill(sold); }
+  else {
+    avg = sums.reduce((a, b) => a + b, 0) / H.days;
+    dow = sums.map((s, i) => H.cnt[i] >= 2 ? 0.7 * (s / H.cnt[i]) + 0.3 * avg : avg);
+  }
+  const cycle = +state.settings.cycle || 7, delai = +state.settings.delai || 1;
+  const horizon = cycle + delai;
+  let need = 0, rupture = null, cum = 0;
+  for (let i = 0; i < 60; i++) {
+    const day = addDays(H.today, i);
+    let pred = dow[new Date(day).getDay()];
+    if (i === 0) pred = Math.max(0, pred - sold);
+    cum += pred;
+    if (i < horizon) need += pred;
+    if (rupture === null && cum > p.stock) rupture = i;
+  }
+  const target = Math.ceil(need * 1.15); // 15% de sécurité
+  const manque = target - p.stock;
+  const lots = manque > 0 ? Math.ceil(manque / (p.lot || 1)) : 0;
+  let level = "ok";
+  if (avg > 0) {
+    if (p.stock <= 0 || (rupture !== null && rupture <= delai)) level = "red";
+    else if (rupture !== null && rupture <= 3) level = "orange";
+    else if (lots > 0) level = "plan";
+  }
+  const joursRestants = avg > 0 ? p.stock / avg : Infinity;
+  const dort = H.days >= 7 && p.stock > 0 && (avg === 0 || joursRestants > 45);
+  return { avg, dow, rupture, lots, unites: lots * (p.lot || 1), cout: lots * (p.prixLot || p.achat * (p.lot || 1)), level, dort, joursRestants };
+}
+
+function allForecasts() {
+  const H = history();
+  return state.products.filter(p => p.suivi).map(p => ({ p, f: forecast(p, H) }));
+}
+
+function whenText(f) {
+  if (f.rupture === null) return "";
+  if (f.rupture === 0) return "Fini aujourd'hui";
+  if (f.rupture === 1) return "Fini demain";
+  const d = new Date(addDays(Date.now(), f.rupture));
+  return `Fini vers ${JOURS[d.getDay()]} ${d.getDate()}`;
+}
+
+/* ============ Calculs du bénéfice ============ */
+function range(period) {
+  const today = sod(Date.now());
+  if (period === "jour") return [today, today + DAY];
+  if (period === "semaine") return [addDays(today, -6), today + DAY];
+  return [addDays(today, -29), today + DAY];
+}
+function money(from, to) {
+  const r = { ca: 0, cout: 0, cash: 0, momo: 0, credit: 0, dep: 0, pertes: 0, achats: 0, byCat: {}, n: 0 };
+  for (const v of state.ventes) {
+    if (v.t < from || v.t >= to) continue;
+    r.n++;
+    let tot = 0;
+    for (const it of v.items) {
+      const p = prod(it.pid), cat = p ? p.cat : "autre";
+      const c = (r.byCat[cat] ||= { ca: 0, cout: 0 });
+      c.ca += it.q * it.pv; c.cout += it.q * it.pa;
+      r.ca += it.q * it.pv; r.cout += it.q * it.pa; tot += it.q * it.pv;
+    }
+    if (v.mode === "credit" && !v.paye) r.credit += tot;
+    else if (v.mode === "momo") r.momo += tot;
+    else r.cash += tot;
+  }
+  for (const d of state.depenses) if (d.t >= from && d.t < to) r.dep += d.montant;
+  for (const a of state.achats) {
+    if (a.t < from || a.t >= to) continue;
+    if (a.type === "ajust" && a.q < 0) r.pertes += -a.q * a.pa;
+    if (a.type === "achat") r.achats += a.prix;
+  }
+  r.brut = r.ca - r.cout;
+  r.net = r.brut - r.dep - r.pertes;
+  return r;
+}
+
+/* ============ Rendu ============ */
+const ICONS = {
+  vendre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.3 7a3.7 3.7 0 0 1-7.4 0L7 3Z"/><path d="M12 14v6M8.5 21h7"/></svg>',
+  stock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M6 10V6m4 4V4m4 6V4m4 6V6"/></svg>',
+  acheter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>',
+  benefice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>',
+  reglages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
+};
+const TABS = [["vendre","Vendre"],["stock","Stock"],["acheter","À acheter"],["benefice","Bénéfice"],["reglages","Réglages"]];
+
+function render() {
+  document.getElementById("barName").textContent = state.nom;
+  const d = new Date();
+  document.getElementById("today").textContent = `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
+  document.getElementById("banner").innerHTML = state.sample ? `
+    <div class="banner"><span><b>Exemple :</b> ces ventes sont inventées pour te montrer l'app.</span>
+    <button class="btn small dark" data-act="goStart">Commencer avec mon bar</button></div>` : "";
+  const urgent = allForecasts().filter(x => x.f.level === "red").length;
+  document.getElementById("nav").innerHTML = TABS.map(([k, n]) => `
+    <button class="navbtn" data-act="tab" data-k="${k}" ${ui.tab === k ? 'aria-current="page"' : ""}>
+      ${ICONS[k]}<span>${n}</span>${k === "acheter" && urgent ? `<span class="badge">${urgent}</span>` : ""}
+    </button>`).join("");
+  const V = { vendre: viewVendre, stock: viewStock, acheter: viewAcheter, benefice: viewBenefice, reglages: viewReglages };
+  document.getElementById("view").innerHTML = V[ui.tab]();
+  renderOrderBar();
+  renderSheet();
+}
+
+function tablesList() {
+  const n = +state.settings.tables || 0;
+  return ["Comptoir", ...Array.from({ length: n }, (_, i) => "Table " + (i + 1))];
+}
+
+function viewVendre() {
+  const o = order();
+  const qOf = pid => (o.find(x => x.pid === pid) || {}).q || 0;
+  const cats = Object.keys(CATS).filter(c => state.products.some(p => p.cat === c));
+  if (!cats.includes(ui.cat)) ui.cat = cats[0] || "boisson";
+  const ps = state.products.filter(p => p.cat === ui.cat);
+  return `
+    <div class="label" style="margin-bottom:6px">Pour qui ?</div>
+    <div class="chips">${tablesList().map(t => {
+      const tot = orderTotal(state.tables[t] || []);
+      return `<button class="chip" data-act="table" data-k="${esc(t)}" aria-pressed="${ui.table === t}">${esc(t)}${tot ? '<span class="dot"></span>' : ""}</button>`;
+    }).join("")}</div>
+    <div class="chips">${cats.map(c => `<button class="chip" data-act="cat" data-k="${c}" aria-pressed="${ui.cat === c}">${CATS[c].e} ${CATS[c].n}</button>`).join("")}</div>
+    ${ps.length ? `<div class="grid">${ps.map(p => {
+      const q = qOf(p.id), out = p.suivi && p.stock - q <= 0;
+      return `<button class="prod ${out ? "out" : ""}" data-act="add" data-k="${p.id}" aria-label="Ajouter ${esc(p.nom)}">
+        ${q ? `<span class="qbadge">${q}</span>` : ""}
+        <span class="emo">${esc(p.emoji)}</span><span class="nm">${esc(p.nom)}</span>
+        <span class="px num">${F(p.vente)}</span>
+        ${p.suivi ? `<span class="stk num">${p.stock - q <= 0 ? "Plus en stock" : "Reste " + (p.stock - q)}</span>` : ""}
+      </button>`;
+    }).join("")}</div>` : `<div class="empty"><div class="emo">📦</div>Aucun produit ici. Ajoute-en dans Réglages.</div>`}
+    <p class="muted small" style="text-align:center;margin-top:16px">Touche un produit pour l'ajouter. Touche la barre noire pour encaisser.</p>`;
+}
+
+function renderOrderBar() {
+  const el = document.getElementById("orderbar");
+  if (ui.tab !== "vendre") { el.innerHTML = ""; return; }
+  const o = order(), n = orderCount(o);
+  el.innerHTML = `<div class="orderbar"><div class="in">
+    <div class="grow" data-act="openOrder" style="cursor:pointer">
+      <div class="sub">${esc(ui.table)} · ${n} article${n > 1 ? "s" : ""}</div>
+      <div class="tot num">${F(orderTotal(o))}</div>
+    </div>
+    <button class="btn primary big" data-act="openOrder" ${n ? "" : "disabled style='opacity:.5'"}>Encaisser</button>
+  </div></div>`;
+}
+
+function viewStock() {
+  const H = history();
+  const ps = state.products.filter(p => p.suivi).map(p => ({ p, f: forecast(p, H) }));
+  const rank = { red: 0, orange: 1, plan: 2, ok: 3 };
+  ps.sort((a, b) => rank[a.f.level] - rank[b.f.level] || a.p.nom.localeCompare(b.p.nom));
+  const valeur = ps.reduce((s, x) => s + Math.max(0, x.p.stock) * x.p.achat, 0);
+  const nRed = ps.filter(x => x.f.level === "red").length;
+  return `
+    <div class="acts">
+      <div class="actcard"><span class="label">Valeur du stock</span><span class="v num">${F(valeur)}</span><span class="small muted">au prix d'achat</span></div>
+      <div class="actcard"><span class="label">Presque fini</span><span class="v num" style="color:${nRed ? "var(--red)" : "var(--ok)"}">${nRed}</span><span class="small muted">produit${nRed > 1 ? "s" : ""} à acheter vite</span></div>
+    </div>
+    <div class="section">
+      <h2>Ce qui reste</h2>
+      <p class="muted small" style="margin:0">Quand le fournisseur livre, touche <b>Livraison</b>. Une fois par semaine, compte tes bouteilles et touche <b>Compter</b> : l'app te dit s'il en manque.</p>
+      <div class="list">${ps.map(({ p, f }) => {
+        const jours = f.joursRestants === Infinity ? 99 : f.joursRestants;
+        const pct = Math.max(3, Math.min(100, (jours / ((+state.settings.cycle || 7) * 1.5)) * 100));
+        const col = { red: "var(--red)", orange: "var(--orange)", plan: "var(--amber)", ok: "var(--ok)" }[f.level];
+        return `<div class="item">
+          <div class="emo">${esc(p.emoji)}</div>
+          <div class="body">
+            <div class="t">${esc(p.nom)}</div>
+            <div class="s num">${p.stock <= 0 ? "<b style='color:var(--red)'>Plus rien</b>" : esc(lotText(p, p.stock))}${f.avg > 0 ? ` · ${whenText(f) || "assez pour longtemps"}` : ""}</div>
+            <div class="bar"><i style="width:${pct}%;background:${col}"></i></div>
+          </div>
+          <div class="end stack" style="gap:6px">
+            <button class="btn small primary" data-act="livraison" data-k="${p.id}">+ Livraison</button>
+            <button class="btn small ghost" data-act="compter" data-k="${p.id}">Compter</button>
+          </div>
+        </div>`;
+      }).join("")}</div>
+    </div>`;
+}
+
+function viewAcheter() {
+  const all = allForecasts();
+  const buy = all.filter(x => x.f.lots > 0 && x.f.avg > 0);
+  const rank = { red: 0, orange: 1, plan: 2, ok: 3 };
+  buy.sort((a, b) => rank[a.f.level] - rank[b.f.level] || b.f.cout - a.f.cout);
+  const total = buy.reduce((s, x) => s + x.f.cout, 0);
+  const urgentTot = buy.filter(x => x.f.level === "red").reduce((s, x) => s + x.f.cout, 0);
+  const dort = all.filter(x => x.f.dort);
+  const H = history();
+  // Le weekend
+  const drinks = all.filter(x => x.p.cat === "boisson");
+  const wk = drinks.reduce((s, x) => s + x.f.dow[5] + x.f.dow[6], 0) / 2;
+  const sem = drinks.reduce((s, x) => s + x.f.dow[1] + x.f.dow[2] + x.f.dow[3] + x.f.dow[4], 0) / 4;
+  const dowNow = new Date().getDay();
+  const weekendTip = H.days >= 7 && sem > 0 && wk > sem * 1.25 && [3, 4, 5].includes(dowNow)
+    ? `<div class="advice orange"><div class="head"><span class="emo">📅</span><span class="nm">Le weekend arrive</span></div><p>Vendredi et samedi tu vends environ <b>${Math.round((wk / sem - 1) * 100)}% de boissons en plus</b>. La liste ci-dessous en tient compte. Achète avant vendredi soir.</p></div>` : "";
+  // Ce qui rapporte
+  const [from, to] = range("mois");
+  const gain = {};
+  for (const v of state.ventes) if (v.t >= from && v.t < to) for (const it of v.items) gain[it.pid] = (gain[it.pid] || 0) + it.q * (it.pv - it.pa);
+  const top = Object.entries(gain).map(([pid, g]) => ({ p: prod(pid), g })).filter(x => x.p).sort((a, b) => b.g - a.g).slice(0, 5);
+  const topMax = top.length ? top[0].g : 1;
+
+  return `
+    <div class="hero">
+      <span class="label" style="color:inherit;opacity:.85">Ta liste de courses</span>
+      <span class="big num">${F(total)}</span>
+      <span class="small">pour tenir ${state.settings.cycle} jours${urgentTot ? ` · dont <b>${F(urgentTot)}</b> à acheter aujourd'hui` : ""}</span>
+    </div>
+    ${buy.length ? `<div class="row" style="margin-top:12px"><button class="btn dark" data-act="copyList">📋 Copier la liste pour WhatsApp</button></div>` : ""}
+    <div class="section">
+      ${weekendTip}
+      ${buy.length ? buy.map(({ p, f }) => {
+        const pill = { red: '<span class="pill red">Aujourd\'hui</span>', orange: `<span class="pill orange">Avant ${JOURS[new Date(addDays(Date.now(), Math.max(1, f.rupture))).getDay()]}</span>`, plan: '<span class="pill amber">Prochains achats</span>' }[f.level] || "";
+        const cls = { red: "red", orange: "orange", plan: "ok" }[f.level] || "ok";
+        return `<div class="advice ${cls}">
+          <div class="head"><span class="emo">${esc(p.emoji)}</span><span class="nm">${esc(p.nom)}</span>${pill}</div>
+          <div class="buy num">Achète ${f.lots} ${esc(p.lotNom)}${f.lots > 1 && !p.lotNom.endsWith("s") ? "s" : ""} · ${F(f.cout)}</div>
+          <p>Tu vends environ <b>${f.avg >= 10 ? Math.round(f.avg) : f.avg.toFixed(1).replace(".", ",")}</b> par jour. Il en reste <b>${p.stock}</b>. ${whenText(f)}.</p>
+        </div>`;
+      }).join("") : `<div class="empty"><div class="emo">✅</div>Tout va bien. Tu as assez de stock pour ${state.settings.cycle} jours.</div>`}
+    </div>
+    ${dort.length ? `<div class="section"><h2>Ne rachète pas</h2><p class="muted small" style="margin:0">Ces produits dorment. Ton argent est bloqué dedans. Vends-les d'abord, ou fais une promo.</p>
+      <div class="list">${dort.map(({ p, f }) => `<div class="item"><div class="emo">${esc(p.emoji)}</div><div class="body"><div class="t">${esc(p.nom)}</div><div class="s">${p.stock} en stock · ${f.avg > 0 ? "assez pour " + Math.round(f.joursRestants) + " jours" : "rien vendu depuis longtemps"}</div></div><div class="end num"><b>${F(p.stock * p.achat)}</b><div class="s">bloqués</div></div></div>`).join("")}</div></div>` : ""}
+    ${top.length ? `<div class="section"><h2>Ce qui te rapporte le plus</h2><p class="muted small" style="margin:0">Bénéfice des 30 derniers jours. Ne tombe jamais en rupture sur ceux-là.</p>
+      <div class="list">${top.map(({ p, g }) => `<div class="item"><div class="emo">${esc(p.emoji)}</div><div class="body"><div class="t">${esc(p.nom)}</div><div class="bar"><i style="width:${Math.max(4, g / topMax * 100)}%;background:var(--accent)"></i></div></div><div class="end num"><b>${F(g)}</b></div></div>`).join("")}</div></div>` : ""}
+    <p class="muted small" style="margin-top:18px">Calcul : tes ventes des 4 dernières semaines, jour par jour, pour ${state.settings.cycle} jours d'achats + ${state.settings.delai} jour de livraison, plus 15% de sécurité. Change ces chiffres dans Réglages.</p>`;
+}
+
+function viewBenefice() {
+  const [from, to] = range(ui.period);
+  const m = money(from, to);
+  const lbl = { jour: "aujourd'hui", semaine: "ces 7 jours", mois: "ces 30 jours" }[ui.period];
+  // Graphique 7 jours
+  const today = sod(Date.now());
+  const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6)).map(d => ({ d, b: money(d, addDays(d, 1)).brut }));
+  const max = Math.max(1, ...days.map(x => x.b));
+  // Ardoise
+  const ard = {};
+  for (const v of state.ventes) if (v.mode === "credit" && !v.paye) {
+    const tot = v.items.reduce((s, it) => s + it.q * it.pv, 0);
+    const k = v.client || "Sans nom";
+    (ard[k] ||= { tot: 0, n: 0, last: 0 }); ard[k].tot += tot; ard[k].n++; ard[k].last = Math.max(ard[k].last, v.t);
+  }
+  const ardList = Object.entries(ard).sort((a, b) => b[1].tot - a[1].tot);
+  const ventesJour = state.ventes.filter(v => v.t >= today).sort((a, b) => b.t - a.t).slice(0, 15);
+  const depJour = state.depenses.filter(d => d.t >= from && d.t < to).sort((a, b) => b.t - a.t);
+
+  return `
+    <div class="seg">${[["jour","Aujourd'hui"],["semaine","7 jours"],["mois","30 jours"]].map(([k, n]) => `<button data-act="period" data-k="${k}" aria-pressed="${ui.period === k}">${n}</button>`).join("")}</div>
+    <div class="hero ${m.net < 0 ? "neg" : ""}">
+      <span class="label" style="color:inherit;opacity:.85">Ce que tu as vraiment gagné ${lbl}</span>
+      <span class="big num">${F(m.net)}</span>
+      <span class="small">${m.n} vente${m.n > 1 ? "s" : ""} · ${F(m.ca)} encaissés</span>
+    </div>
+    <div class="card" style="margin-top:12px"><div class="lines num">
+      <div class="ln"><span>Ventes</span><b>${F(m.ca)}</b></div>
+      <div class="ln"><span>− Prix d'achat des produits vendus</span><span class="neg-t">− ${F(m.cout)}</span></div>
+      <div class="ln"><span>= Bénéfice sur les ventes</span><b>${F(m.brut)}</b></div>
+      <div class="ln"><span>− Dépenses (loyer, courant…)</span><span class="neg-t">− ${F(m.dep)}</span></div>
+      ${m.pertes ? `<div class="ln"><span>− Bouteilles manquantes</span><span class="neg-t">− ${F(m.pertes)}</span></div>` : ""}
+      <div class="ln total"><span>= Bénéfice net</span><span class="${m.net < 0 ? "neg-t" : "pos-t"}">${F(m.net)}</span></div>
+    </div></div>
+
+    <div class="section"><h2>Où est l'argent ?</h2>
+      <div class="acts three">
+        <div class="actcard"><span class="emo">💵</span><span class="label">Cash</span><span class="v num">${F(m.cash)}</span><span class="small muted">doit être dans la caisse</span></div>
+        <div class="actcard"><span class="emo">📱</span><span class="label">Mobile Money</span><span class="v num">${F(m.momo)}</span><span class="small muted">OM / MoMo</span></div>
+        <div class="actcard"><span class="emo">📝</span><span class="label">Ardoise</span><span class="v num" style="color:${m.credit ? "var(--orange)" : "inherit"}">${F(m.credit)}</span><span class="small muted">pas encore payé</span></div>
+      </div>
+    </div>
+
+    <div class="section"><h2>Par activité</h2>
+      <div class="acts">${Object.keys(CATS).filter(c => m.byCat[c]).map(c => {
+        const x = m.byCat[c];
+        return `<div class="actcard"><span class="emo">${CATS[c].e}</span><span class="label">${CATS[c].n}</span><span class="v num">${F(x.ca - x.cout)}</span><span class="small muted num">de bénéfice sur ${F(x.ca)}</span></div>`;
+      }).join("") || '<p class="muted">Pas encore de ventes.</p>'}</div>
+    </div>
+
+    <div class="section"><h2>Bénéfice sur les ventes, 7 jours</h2>
+      <div class="card"><div class="chart">${days.map((x, i) => `<div class="col ${i === 6 ? "today" : ""}"><div class="b" style="height:${Math.max(2, x.b / max * 100)}%"><span class="num">${x.b >= 1000 ? Math.round(x.b / 1000) + "k" : Math.round(x.b)}</span></div><span>${JC[new Date(x.d).getDay()]}</span></div>`).join("")}</div></div>
+    </div>
+
+    <div class="section"><h2>Ardoise : qui te doit</h2>
+      ${ardList.length ? `<div class="list">${ardList.map(([c, x]) => `<div class="item"><div class="emo">🧑🏾</div><div class="body"><div class="t">${esc(c)}</div><div class="s">${x.n} fois · depuis ${Math.max(0, Math.round((Date.now() - x.last) / DAY))} j</div></div><div class="end stack" style="gap:6px"><b class="num">${F(x.tot)}</b><button class="btn small primary" data-act="paidCredit" data-k="${esc(c)}">A payé</button></div></div>`).join("")}</div>` : '<p class="muted" style="margin:0">Personne ne te doit. Bravo.</p>'}
+    </div>
+
+    <div class="section"><h2>Dépenses</h2>
+      <button class="btn dark block" data-act="depense">+ Ajouter une dépense</button>
+      ${depJour.length ? `<div class="list">${depJour.map(d => `<div class="item"><div class="body"><div class="t">${esc(d.motif)}</div><div class="s">${new Date(d.t).getDate()} ${MOIS[new Date(d.t).getMonth()]}</div></div><div class="end num"><b>${F(d.montant)}</b></div><button class="x" style="width:36px;height:36px;font-size:1rem" data-act="delDep" data-k="${d.id}" aria-label="Supprimer">✕</button></div>`).join("")}</div>` : `<p class="muted" style="margin:0">Aucune dépense ${lbl}.</p>`}
+    </div>
+
+    <div class="section"><h2>Ventes d'aujourd'hui</h2>
+      ${ventesJour.length ? `<div class="list">${ventesJour.map(v => {
+        const tot = v.items.reduce((s, it) => s + it.q * it.pv, 0);
+        const what = v.items.map(it => { const p = prod(it.pid); return `${it.q} ${p ? p.nom : "?"}`; }).join(", ");
+        const h = new Date(v.t);
+        const md = { cash: "💵", momo: "📱", credit: "📝" }[v.mode];
+        return `<div class="item"><div class="body"><div class="t num">${String(h.getHours()).padStart(2, "0")}h${String(h.getMinutes()).padStart(2, "0")} ${md} ${v.table ? "· " + esc(v.table) : ""}</div><div class="s">${esc(what)}</div></div><div class="end stack" style="gap:6px"><b class="num">${F(tot)}</b><button class="btn small ghost" data-act="cancelSale" data-k="${v.id}">Annuler</button></div></div>`;
+      }).join("")}</div>` : '<p class="muted" style="margin:0">Pas encore de vente aujourd\'hui.</p>'}
+    </div>`;
+}
+
+function viewReglages() {
+  const byCat = Object.keys(CATS).map(c => ({ c, ps: state.products.filter(p => p.cat === c) })).filter(x => x.ps.length);
+  return `
+    <div class="card stack">
+      <div class="field"><label for="setNom">Nom du bar</label><input id="setNom" value="${esc(state.nom)}" data-set="nom"></div>
+      <div class="two">
+        <div class="field"><label for="setCycle">J'achète tous les</label><select id="setCycle" data-set="cycle">${[3,5,7,10,14].map(n => `<option value="${n}" ${+state.settings.cycle === n ? "selected" : ""}>${n} jours</option>`).join("")}</select></div>
+        <div class="field"><label for="setDelai">Livraison en</label><select id="setDelai" data-set="delai">${[0,1,2,3].map(n => `<option value="${n}" ${+state.settings.delai === n ? "selected" : ""}>${n === 0 ? "même jour" : n + " jour" + (n > 1 ? "s" : "")}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label for="setTables">Nombre de tables</label><select id="setTables" data-set="tables">${[0,2,4,6,8,10,12,15,20].map(n => `<option value="${n}" ${+state.settings.tables === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+    </div>
+
+    <div class="section"><h2>Mes produits</h2>
+      <button class="btn primary block" data-act="editProd" data-k="">+ Ajouter un produit</button>
+      ${byCat.map(({ c, ps }) => `<div class="label" style="margin-top:8px">${CATS[c].e} ${CATS[c].n}</div>
+        <div class="list">${ps.map(p => `<button class="item" style="cursor:pointer;text-align:left;width:100%" data-act="editProd" data-k="${p.id}">
+          <div class="emo">${esc(p.emoji)}</div>
+          <div class="body"><div class="t">${esc(p.nom)}</div><div class="s num">Vente ${F(p.vente)} · Achat ${F(p.achat)} · gain ${F(p.vente - p.achat)}</div></div>
+          <div class="end"><span class="pill ${p.vente > p.achat ? "ok" : "red"} num">${p.vente > 0 ? Math.round((p.vente - p.achat) / p.vente * 100) : 0}%</span></div>
+        </button>`).join("")}</div>`).join("")}
+    </div>
+
+    <div class="section"><h2>Sauvegarde</h2>
+      <p class="muted small" style="margin:0">Tout est gardé dans ce téléphone, même sans internet. Pour ne rien perdre, copie la sauvegarde et envoie-la-toi sur WhatsApp chaque semaine.</p>
+      <div class="row"><button class="btn dark" data-act="backupCopy">📋 Copier la sauvegarde</button><button class="btn ghost" data-act="backupRestore">Restaurer</button></div>
+      <div id="backupZone"></div>
+    </div>
+
+    <div class="section"><h2>Recommencer</h2>
+      <button class="btn danger block" data-act="goStart">Effacer les exemples et commencer avec mon bar</button>
+    </div>
+    <p class="muted small" style="text-align:center;margin-top:24px">Bar Pilote · marche sans internet</p>`;
+}
+
+/* ============ Feuilles (fenêtres du bas) ============ */
+function renderSheet() {
+  const el = document.getElementById("sheet");
+  const s = ui.sheet;
+  if (!s) { el.innerHTML = ""; return; }
+  const S = { order: sheetOrder, livraison: sheetLivraison, compter: sheetCompter, produit: sheetProduit, depense: sheetDepense, start: sheetStart };
+  el.innerHTML = `<div class="overlay" data-act="closeBg"><div class="sheet" role="dialog" aria-modal="true">${'<div class="grab"></div>'}${S[s.type]()}</div></div>`;
+  const f = el.querySelector("[autofocus]"); if (f) f.focus();
+}
+const shead = t => `<div class="shead"><h2>${t}</h2><button class="x" data-act="close" aria-label="Fermer">✕</button></div>`;
+
+function sheetOrder() {
+  const o = order(), tot = orderTotal(o), s = ui.sheet;
+  if (!o.length) return shead(esc(ui.table)) + `<div class="empty"><div class="emo">🍺</div>Rien dans la commande.</div>`;
+  const lines = o.map(it => { const p = prod(it.pid); if (!p) return ""; return `<div class="item">
+    <div class="emo">${esc(p.emoji)}</div><div class="body"><div class="t">${esc(p.nom)}</div><div class="s num">${F(p.vente)} × ${it.q} = <b>${F(p.vente * it.q)}</b></div></div>
+    <div class="qty"><button data-act="dec" data-k="${p.id}" aria-label="Moins">−</button><span class="n num">${it.q}</span><button data-act="inc" data-k="${p.id}" aria-label="Plus">+</button></div></div>`; }).join("");
+  let pay = "";
+  if (s.step === "cash") {
+    const given = s.given || 0, rendu = given - tot;
+    const notes = [tot, 1000, 2000, 5000, 10000, 500].filter((v, i, a) => v >= tot && a.indexOf(v) === i).slice(0, 6);
+    pay = `<div class="label">Le client te donne combien ?</div>
+      <div class="money">${notes.map(v => `<button data-act="given" data-k="${v}" aria-pressed="${given === v}" class="num">${v === tot ? "Le compte" : F(v)}</button>`).join("")}</div>
+      ${given ? `<div class="change"><div class="label" style="color:inherit">Rends au client</div><div class="big num">${F(Math.max(0, rendu))}</div></div>` : ""}
+      <button class="btn primary big block" data-act="pay" data-k="cash">✓ Valider · ${F(tot)} reçus</button>
+      <button class="btn ghost block" data-act="step" data-k="">Retour</button>`;
+  } else if (s.step === "credit") {
+    const known = [...new Set(state.ventes.filter(v => v.mode === "credit" && v.client).map(v => v.client))].slice(0, 8);
+    pay = `<div class="field"><label for="client">Qui va payer plus tard ?</label><input id="client" autofocus placeholder="Nom du client" value="${esc(s.client || "")}"></div>
+      ${known.length ? `<div class="chips">${known.map(k => `<button class="chip" data-act="clientPick" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""}
+      <button class="btn primary big block" data-act="pay" data-k="credit">📝 Mettre sur l'ardoise</button>
+      <button class="btn ghost block" data-act="step" data-k="">Retour</button>`;
+  } else {
+    pay = `<div class="label">Comment le client paie ?</div>
+      <div class="stack">
+        <button class="btn primary big" data-act="step" data-k="cash">💵 Cash</button>
+        <div class="row"><button class="btn dark big" data-act="pay" data-k="momo">📱 Mobile Money</button><button class="btn big" data-act="step" data-k="credit">📝 Ardoise</button></div>
+      </div>
+      <div class="row">
+        ${ui.table !== "Comptoir" ? `<button class="btn ghost" data-act="close">Garder ouvert sur ${esc(ui.table)}</button>` : ""}
+        <button class="btn danger" data-act="clearOrder">Vider la commande</button>
+      </div>`;
+  }
+  return shead(esc(ui.table)) + `<div class="list">${lines}</div>
+    <div class="row" style="justify-content:space-between"><span class="label">Total</span><span class="num" style="font-family:var(--font-display);font-weight:800;font-size:2rem">${F(tot)}</span></div>${pay}`;
+}
+
+function sheetLivraison() {
+  const p = prod(ui.sheet.pid), s = ui.sheet;
+  s.lots ??= Math.max(1, (allForecasts().find(x => x.p.id === p.id) || { f: { lots: 1 } }).f.lots || 1);
+  s.units ??= 0;
+  s.prixLot ??= p.prixLot || p.achat * p.lot;
+  const q = s.lots * p.lot + s.units;
+  const total = s.lots * s.prixLot + s.units * (s.prixLot / p.lot);
+  return shead(`${esc(p.emoji)} Livraison ${esc(p.nom)}`) + `
+    <div class="label">Combien de ${esc(p.lotNom)}${p.lotNom.endsWith("s") ? "" : "s"} reçus ?</div>
+    <div class="qty big" style="justify-content:center"><button data-act="lv" data-k="lots:-1" aria-label="Moins">−</button><span class="n num">${s.lots}</span><button data-act="lv" data-k="lots:1" aria-label="Plus">+</button></div>
+    ${p.lot > 1 ? `<div class="label">Et en plus, à l'unité</div>
+    <div class="qty" style="justify-content:center"><button data-act="lv" data-k="units:-1" aria-label="Moins">−</button><span class="n num">${s.units}</span><button data-act="lv" data-k="units:1" aria-label="Plus">+</button></div>` : ""}
+    <div class="field"><label for="prixLot">Prix payé pour 1 ${esc(p.lotNom)} (F)</label><input id="prixLot" type="number" inputmode="numeric" value="${s.prixLot}"></div>
+    <div class="card lines num"><div class="ln"><span>Tu reçois</span><b>${q} ${p.cat === "boisson" ? "bouteilles" : "pièces"}</b></div><div class="ln"><span>Tu paies</span><b id="lvTotal">${F(total)}</b></div><div class="ln"><span>Nouveau stock</span><b>${p.stock + q}</b></div></div>
+    <button class="btn primary big block" data-act="saveLivraison">✓ Enregistrer la livraison</button>`;
+}
+
+function sheetCompter() {
+  const p = prod(ui.sheet.pid), s = ui.sheet;
+  s.count ??= Math.max(0, p.stock);
+  const diff = s.count - p.stock;
+  return shead(`${esc(p.emoji)} Compter ${esc(p.nom)}`) + `
+    <p class="muted" style="margin:0">L'app pense qu'il reste <b>${p.stock}</b>. Compte les vraies bouteilles (pleines) et mets le bon chiffre.</p>
+    <div class="qty big" style="justify-content:center"><button data-act="cnt" data-k="-${p.lot > 1 ? p.lot : 5}" aria-label="Moins ${p.lot}">−${p.lot > 1 ? p.lot : 5}</button><button data-act="cnt" data-k="-1" aria-label="Moins">−</button><span class="n num">${s.count}</span><button data-act="cnt" data-k="1" aria-label="Plus">+</button><button data-act="cnt" data-k="${p.lot > 1 ? p.lot : 5}" aria-label="Plus ${p.lot}">+${p.lot > 1 ? p.lot : 5}</button></div>
+    ${diff < 0 ? `<div class="confirm"><b>Il manque ${-diff} ${p.cat === "boisson" ? "bouteille" : "pièce"}${-diff > 1 ? "s" : ""}</b><span>Ça fait <b>${F(-diff * p.vente)}</b> de ventes perdues. Vérifie avec ton serveur.</span></div>`
+      : diff > 0 ? `<div class="change" style="text-align:left"><b>Il y en a ${diff} de plus que prévu.</b> Peut-être une livraison pas enregistrée.</div>`
+      : `<div class="change"><b>Le compte est bon ✓</b></div>`}
+    <button class="btn primary big block" data-act="saveCompter">✓ Enregistrer</button>`;
+}
+
+function sheetProduit() {
+  const s = ui.sheet;
+  const p = s.draft;
+  return shead(s.pid ? "Modifier le produit" : "Nouveau produit") + `
+    <div class="field"><label for="pNom">Nom</label><input id="pNom" data-d="nom" value="${esc(p.nom)}" placeholder="ex : Castel 65cl"></div>
+    <div class="field"><label>Image</label><div class="emogrid">${EMOJIS.map(e => `<button data-act="pEmoji" data-k="${e}" aria-pressed="${p.emoji === e}">${e}</button>`).join("")}</div></div>
+    <div class="field"><label for="pCat">Activité</label><select id="pCat" data-d="cat">${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${p.cat === k ? "selected" : ""}>${c.e} ${c.n}</option>`).join("")}</select></div>
+    <div class="field"><label for="pVente">Prix de vente (1 unité)</label><input id="pVente" type="number" inputmode="numeric" data-d="vente" value="${p.vente}"></div>
+    <div class="two">
+      <div class="field"><label for="pLotNom">Tu achètes par</label><select id="pLotNom" data-d="lotNom">${["casier","pack","carton","paquet","pièce","page","fois"].map(n => `<option ${p.lotNom === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="field"><label for="pLot">Unités dedans</label><input id="pLot" type="number" inputmode="numeric" data-d="lot" value="${p.lot}"></div>
+    </div>
+    <div class="field"><label for="pPrixLot">Prix d'achat de 1 ${esc(p.lotNom)}</label><input id="pPrixLot" type="number" inputmode="numeric" data-d="prixLot" value="${p.prixLot}"><span class="hint num" id="pHint">Soit ${F(p.prixLot / (p.lot || 1))} l'unité · tu gagnes ${F(p.vente - p.prixLot / (p.lot || 1))} par unité vendue</span></div>
+    <div class="field"><label><input type="checkbox" data-d="suivi" ${p.suivi ? "checked" : ""} style="width:22px;height:22px;min-height:0;vertical-align:middle"> Suivre le stock</label><span class="hint">Décoche pour un service (photocopie, plat cuisiné…).</span></div>
+    ${p.suivi ? `<div class="field"><label for="pStock">Stock actuel (unités)</label><input id="pStock" type="number" inputmode="numeric" data-d="stock" value="${p.stock}"></div>` : ""}
+    <button class="btn primary big block" data-act="saveProd">✓ Enregistrer</button>
+    ${s.pid ? (s.confirmDel ? `<div class="confirm"><b>Supprimer ${esc(p.nom)} ?</b><div class="row"><button class="btn danger" data-act="delProd">Oui, supprimer</button><button class="btn ghost" data-act="delProdNo">Non</button></div></div>` : `<button class="btn danger block" data-act="delProdAsk">Supprimer ce produit</button>`) : ""}`;
+}
+
+function sheetDepense() {
+  const s = ui.sheet;
+  return shead("Nouvelle dépense") + `
+    <div class="label">Pour quoi ?</div>
+    <div class="chips" style="flex-wrap:wrap">${DEP_MOTIFS.map(m => `<button class="chip" data-act="depMotif" data-k="${m}" aria-pressed="${s.motif === m}">${m}</button>`).join("")}</div>
+    <div class="field"><label for="depMontant">Montant (F)</label><input id="depMontant" type="number" inputmode="numeric" autofocus value="${s.montant || ""}" placeholder="ex : 2500"></div>
+    <button class="btn primary big block" data-act="saveDep">✓ Enregistrer</button>`;
+}
+
+function sheetStart() {
+  return shead("Commencer avec mon bar") + `
+    <p style="margin:0">On efface les ventes et les dépenses d'exemple. Tu gardes la liste des produits (tu peux changer les prix dans Réglages).</p>
+    <p class="muted" style="margin:0">Ensuite va dans <b>Stock</b> et touche <b>Compter</b> pour chaque boisson pour mettre ce que tu as vraiment.</p>
+    <div class="confirm"><b>Les ventes d'exemple vont disparaître.</b>
+      <button class="btn danger big" data-act="doStart" data-k="keep">Oui, garder les produits, tout le reste à zéro</button>
+      <button class="btn ghost" data-act="doStart" data-k="empty">Tout effacer, même les produits</button>
+    </div>`;
+}
+
+/* ============ Actions ============ */
+function toast(msg, color) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.background = color || "var(--ok)"; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2400);
+}
+function vibrate() { try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
+function copy(text, ok) {
+  const done = () => toast(ok);
+  try { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text)); } catch (e) { fallbackCopy(text); }
+}
+function fallbackCopy(text) {
+  const z = document.getElementById("backupZone");
+  ui.sheet = null;
+  if (z) { z.innerHTML = `<div class="field"><label>Sélectionne et copie ce texte</label><textarea class="backup" readonly>${esc(text)}</textarea></div>`; z.querySelector("textarea").select(); }
+  else toast("Copie impossible sur ce téléphone", "var(--red)");
+}
+
+const ACT = {
+  tab: d => { ui.tab = d.k; ui.sheet = null; try { localStorage.setItem(KEY + "-tab", d.k); } catch (e) {} render(); window.scrollTo(0, 0); },
+  table: d => { ui.table = d.k; render(); },
+  cat: d => { ui.cat = d.k; render(); },
+  period: d => { ui.period = d.k; render(); },
+  add: d => {
+    const o = order(), it = o.find(x => x.pid === d.k), p = prod(d.k);
+    if (it) it.q++; else o.push({ pid: d.k, q: 1 });
+    vibrate(); save(); render();
+    if (p.suivi && p.stock - (it ? it.q : 1) < 0) toast(`Attention : ${p.nom} n'est plus en stock`, "var(--orange)");
+  },
+  inc: d => { const it = order().find(x => x.pid === d.k); if (it) it.q++; save(); render(); },
+  dec: d => { const o = order(), it = o.find(x => x.pid === d.k); if (it) { it.q--; if (it.q <= 0) o.splice(o.indexOf(it), 1); } save(); render(); },
+  openOrder: () => { if (!orderCount(order())) return; ui.sheet = { type: "order", step: "" }; render(); },
+  step: d => { ui.sheet.step = d.k; ui.sheet.given = 0; render(); },
+  given: d => { ui.sheet.given = +d.k; render(); },
+  clientPick: d => { ui.sheet.client = d.k; render(); },
+  clearOrder: () => { state.tables[ui.table] = []; ui.sheet = null; save(); render(); },
+  pay: d => {
+    const o = order(); if (!o.length) return;
+    let client = "";
+    if (d.k === "credit") {
+      client = (document.getElementById("client").value || "").trim();
+      if (!client) { toast("Écris le nom du client", "var(--red)"); return; }
+    }
+    const items = o.map(it => { const p = prod(it.pid); return p && { pid: p.id, q: it.q, pv: p.vente, pa: p.achat }; }).filter(Boolean);
+    items.forEach(it => { const p = prod(it.pid); if (p.suivi) p.stock -= it.q; });
+    const tot = orderTotal(o);
+    state.ventes.push({ id: uid(), t: Date.now(), items, mode: d.k, client, paye: d.k !== "credit", table: ui.table === "Comptoir" ? "" : ui.table });
+    state.tables[ui.table] = [];
+    ui.sheet = null; save(); render();
+    toast({ cash: "Payé en cash ✓ ", momo: "Payé Mobile Money ✓ ", credit: "Sur l'ardoise de " + client + " · " }[d.k] + F(tot));
+  },
+  close: () => { ui.sheet = null; render(); },
+  closeBg: (d, el, e) => { if (e.target === el) { ui.sheet = null; render(); } },
+  livraison: d => { ui.sheet = { type: "livraison", pid: d.k }; render(); },
+  lv: d => { const [k, v] = d.k.split(":"); const s = ui.sheet; readPrixLot(); s[k] = Math.max(0, s[k] + +v); render(); },
+  saveLivraison: () => {
+    readPrixLot();
+    const s = ui.sheet, p = prod(s.pid), q = s.lots * p.lot + s.units;
+    if (q <= 0) { toast("Mets au moins 1", "var(--red)"); return; }
+    const total = Math.round(s.lots * s.prixLot + s.units * s.prixLot / p.lot);
+    const stockPos = Math.max(0, p.stock);
+    p.achat = Math.round((stockPos * p.achat + total) / (stockPos + q));
+    p.prixLot = s.prixLot;
+    p.stock += q;
+    state.achats.push({ id: uid(), t: Date.now(), type: "achat", pid: p.id, q, prix: total, pa: p.achat });
+    ui.sheet = null; save(); render(); toast(`${q} ${p.nom} ajoutés au stock ✓`);
+  },
+  compter: d => { ui.sheet = { type: "compter", pid: d.k }; render(); },
+  cnt: d => { ui.sheet.count = Math.max(0, ui.sheet.count + +d.k); render(); },
+  saveCompter: () => {
+    const s = ui.sheet, p = prod(s.pid), diff = s.count - p.stock;
+    if (diff) state.achats.push({ id: uid(), t: Date.now(), type: "ajust", pid: p.id, q: diff, pa: p.achat });
+    p.stock = s.count; ui.sheet = null; save(); render();
+    toast(diff < 0 ? `Noté : ${-diff} manquant${-diff > 1 ? "s" : ""}` : "Stock mis à jour ✓", diff < 0 ? "var(--orange)" : undefined);
+  },
+  copyList: () => {
+    const buy = allForecasts().filter(x => x.f.lots > 0 && x.f.avg > 0);
+    const total = buy.reduce((s, x) => s + x.f.cout, 0);
+    const txt = `Commande ${state.nom} :\n` + buy.map(({ p, f }) => `- ${p.nom} : ${f.lots} ${p.lotNom}${f.lots > 1 && !p.lotNom.endsWith("s") ? "s" : ""}`).join("\n") + `\nTotal estimé : ${F(total)}`;
+    copy(txt, "Liste copiée. Colle-la dans WhatsApp ✓");
+  },
+  paidCredit: d => {
+    let tot = 0;
+    state.ventes.forEach(v => { if (v.mode === "credit" && !v.paye && (v.client || "Sans nom") === d.k) { v.paye = true; v.payeLe = Date.now(); tot += v.items.reduce((s, it) => s + it.q * it.pv, 0); } });
+    save(); render(); toast(`${d.k} a payé ${F(tot)} ✓`);
+  },
+  depense: () => { ui.sheet = { type: "depense", motif: "Glace" }; render(); },
+  depMotif: d => { ui.sheet.montant = document.getElementById("depMontant").value; ui.sheet.motif = d.k; render(); },
+  saveDep: () => {
+    const m = Math.round(+document.getElementById("depMontant").value);
+    if (!(m > 0)) { toast("Écris le montant", "var(--red)"); return; }
+    state.depenses.push({ id: uid(), t: Date.now(), motif: ui.sheet.motif, montant: m });
+    ui.sheet = null; save(); render(); toast("Dépense enregistrée ✓");
+  },
+  delDep: d => { state.depenses = state.depenses.filter(x => x.id !== d.k); save(); render(); },
+  cancelSale: d => {
+    const v = state.ventes.find(x => x.id === d.k); if (!v) return;
+    v.items.forEach(it => { const p = prod(it.pid); if (p && p.suivi) p.stock += it.q; });
+    state.ventes = state.ventes.filter(x => x.id !== d.k); save(); render(); toast("Vente annulée, stock remis", "var(--orange)");
+  },
+  editProd: d => {
+    const p = d.k ? prod(d.k) : null;
+    const draft = p ? { ...p, prixLot: p.prixLot || p.achat * p.lot } : { nom: "", emoji: "🍺", cat: ui.cat || "boisson", vente: 0, lot: 12, lotNom: "casier", prixLot: 0, stock: 0, suivi: true };
+    ui.sheet = { type: "produit", pid: d.k, draft }; render();
+  },
+  pEmoji: d => { readDraft(); ui.sheet.draft.emoji = d.k; render(); },
+  saveProd: () => {
+    readDraft();
+    const x = ui.sheet.draft;
+    if (!x.nom.trim()) { toast("Écris le nom du produit", "var(--red)"); return; }
+    const lot = Math.max(1, Math.round(+x.lot || 1));
+    const data = { nom: x.nom.trim(), emoji: x.emoji, cat: x.cat, vente: Math.round(+x.vente || 0), lot, lotNom: x.lotNom, achat: Math.round((+x.prixLot || 0) / lot), prixLot: Math.round(+x.prixLot || 0), suivi: !!x.suivi, stock: Math.round(+x.stock || 0) };
+    if (ui.sheet.pid) Object.assign(prod(ui.sheet.pid), data);
+    else state.products.push({ id: uid(), ...data });
+    ui.sheet = null; save(); render(); toast("Produit enregistré ✓");
+  },
+  delProdAsk: () => { readDraft(); ui.sheet.confirmDel = true; render(); },
+  delProdNo: () => { ui.sheet.confirmDel = false; render(); },
+  delProd: () => {
+    const id = ui.sheet.pid;
+    state.products = state.products.filter(p => p.id !== id);
+    Object.values(state.tables).forEach(o => { for (let i = o.length - 1; i >= 0; i--) if (o[i].pid === id) o.splice(i, 1); });
+    ui.sheet = null; save(); render(); toast("Produit supprimé", "var(--orange)");
+  },
+  backupCopy: () => copy(JSON.stringify(state), "Sauvegarde copiée. Envoie-la sur WhatsApp ✓"),
+  backupRestore: () => {
+    document.getElementById("backupZone").innerHTML = `<div class="field"><label for="restoreTxt">Colle ta sauvegarde ici</label><textarea id="restoreTxt" class="backup"></textarea></div><button class="btn danger block" data-act="doRestore">Remplacer mes données par cette sauvegarde</button>`;
+  },
+  doRestore: () => {
+    try {
+      const s = JSON.parse(document.getElementById("restoreTxt").value);
+      if (!s || !Array.isArray(s.products) || !Array.isArray(s.ventes)) throw 0;
+      state = s; save(); render(); toast("Sauvegarde restaurée ✓");
+    } catch (e) { toast("Ce texte n'est pas une sauvegarde valide", "var(--red)"); }
+  },
+  goStart: () => { ui.sheet = { type: "start" }; render(); },
+  doStart: d => {
+    const keep = d.k === "keep";
+    const products = keep ? state.products.map(p => ({ ...p, stock: 0 })) : [];
+    state = { v: 1, nom: state.nom, sample: false, settings: state.settings, products, ventes: [], achats: [], depenses: [], tables: {} };
+    ui.sheet = null; ui.tab = keep ? "stock" : "reglages"; ui.table = "Comptoir";
+    save(); render(); toast(keep ? "C'est parti ! Compte ton stock." : "Ajoute tes produits.");
+  }
+};
+
+function readDraft() {
+  const x = ui.sheet && ui.sheet.draft; if (!x) return;
+  document.querySelectorAll("#sheet [data-d]").forEach(el => { x[el.dataset.d] = el.type === "checkbox" ? el.checked : el.value; });
+}
+function readPrixLot() { const el = document.getElementById("prixLot"); if (el) ui.sheet.prixLot = Math.max(0, +el.value || 0); }
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const fn = ACT[el.dataset.act];
+  if (!fn) return;
+  if (el.dataset.act === "closeBg") { if (e.target === el) fn(el.dataset, el, e); return; }
+  fn(el.dataset, el, e);
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.set) {
+    if (el.dataset.set === "nom") { state.nom = el.value.trim() || "Mon bar"; document.getElementById("barName").textContent = state.nom; save(); }
+    else { state.settings[el.dataset.set] = +el.value; save(); render(); }
+  } else if (el.dataset.d && ui.sheet && ui.sheet.draft) {
+    // Les listes et la case à cocher changent le formulaire ; les champs texte non (sinon le bouton suivant ne répond pas)
+    readDraft(); if (el.tagName === "SELECT" || el.type === "checkbox") render();
+  }
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "prixLot" && ui.sheet && ui.sheet.type === "livraison") {
+    readPrixLot();
+    const s = ui.sheet, p = prod(s.pid), t = document.getElementById("lvTotal");
+    if (t) t.textContent = F(s.lots * s.prixLot + s.units * (s.prixLot / p.lot));
+  } else if (el.dataset.d && ui.sheet && ui.sheet.draft) {
+    readDraft();
+    const x = ui.sheet.draft, h = document.getElementById("pHint"), lot = +x.lot || 1;
+    if (h) h.textContent = `Soit ${F(x.prixLot / lot)} l'unité · tu gagnes ${F(x.vente - x.prixLot / lot)} par unité vendue`;
+  }
+});
+
+render();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
