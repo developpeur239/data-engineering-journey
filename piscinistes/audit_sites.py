@@ -45,13 +45,21 @@ CHECKS = {
 }
 
 
+BOTWALL = re.compile(r"verification required|captcha|checking your browser|access denied|attention required|just a moment", re.I)
+
+
 def audit(url):
     final, h, t = fetch(url)
+    if h and BOTWALL.search(text(h)[:600]):
+        alt = url.replace("://www.", "://") if "://www." in url else url.replace("://", "://www.")
+        final, h, t = fetch(alt)
+        if h and BOTWALL.search(text(h)[:600]):
+            return {"site_ok": False, "url": url, "audit_impossible": "page anti-robot"}
     if not h:
         return {"site_ok": False}
     host = urllib.parse.urlparse(final).netloc
     low = norm(text(h))
-    head = norm(text(h[: max(len(h) // 5, 6000)]))           # ≈ premier écran / en-tête
+    head = norm(text(h)[:1500])                               # ≈ en-tête et premier écran (texte visible)
     raw = h.lower()
     # pages internes utiles : contact, devis, réalisations, tarifs
     links = []
