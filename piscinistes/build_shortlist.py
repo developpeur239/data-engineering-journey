@@ -93,8 +93,8 @@ for i, (sid, r, v, c, tot, j30) in enumerate(items, 1):
            "**E-mail (brouillon)**", "",
            f"> Objet : {c['nom']} – ce que voient vos visiteurs venus de Google", ">",
            f"> Bonjour{' ' + prenom if prenom else ''},", ">",
-           f"> Je vois que {c['nom']} diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, "
-           f"depuis un téléphone : {c['email'][0]}.", ">",
+           f"> Je vois que {c['nom']} diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : "
+           f"{c['email'][0]}.", ">",
            f"> {c['email'][1][0].upper() + c['email'][1][1:]}.", ">",
            "> Je peux vous montrer en 15 minutes, captures à l'appui, ce que je corrigerais pour transformer plus de ces clics en demandes de devis, "
            "puis en devis signés grâce à une relance automatique.", ">",

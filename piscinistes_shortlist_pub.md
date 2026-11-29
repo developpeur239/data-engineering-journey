@@ -22,7 +22,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Francine,
 >
-> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : sur téléphone, en arrivant sur votre site, on ne voit ni votre numéro, ni le bouton de demande de devis, ni votre note Google de 4,9, alors que tout est bien visible sur ordinateur.
+> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, en arrivant sur votre site, on ne voit ni votre numéro, ni le bouton de demande de devis, ni votre note Google de 4,9, alors que tout est bien visible sur ordinateur.
 >
 > Or la majorité des gens qui cliquent sur une annonce Google le font depuis leur téléphone.
 >
@@ -48,7 +48,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Sylvain,
 >
-> Je vois que Aquanov Piscines diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : votre site fait déjà le travail pour générer des demandes : note 4,7 visible, devis gratuit sous 48 h.
+> Je vois que Aquanov Piscines diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : votre site fait déjà le travail pour générer des demandes : note 4,7 visible, devis gratuit sous 48 h.
 >
 > Avec le volume d'annonces que vous diffusez, l'enjeu se situe surtout après l'envoi du devis : combien sont relancés, et à quel moment ?.
 >
@@ -74,7 +74,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Romain,
 >
-> Je vois que MR Piscines Gujan (MRPG) diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : sur téléphone, votre numéro n'apparaît pas en arrivant sur le site, et rien ne dit qu'on peut obtenir un devis.
+> Je vois que MR Piscines Gujan (MRPG) diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, votre numéro n'apparaît pas en arrivant sur le site, et rien ne dit qu'on peut obtenir un devis.
 >
 > Le visiteur venu d'une annonce doit chercher comment vous joindre.
 >
@@ -99,7 +99,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Nicolas,
 >
-> Je vois que ALM Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : votre site est bien construit, avec un accès direct au devis sur mobile.
+> Je vois que ALM Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : votre site est bien construit, avec un accès direct au devis sur mobile.
 >
 > La question devient : que se passe-t-il pour les devis envoyés qui ne sont pas signés tout de suite ?.
 >
@@ -124,7 +124,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour,
 >
-> Je vois que Sun Piscines diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : la page sur laquelle arrivent vos visiteurs n'affiche que trois logos : aucun texte, aucun numéro, aucun bouton pour demander un devis.
+> Je vois que Sun Piscines diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : la page sur laquelle arrivent vos visiteurs n'affiche que trois logos : aucun texte, aucun numéro, aucun bouton pour demander un devis.
 >
 > Sur téléphone, la moitié de l'écran est vide.
 >
@@ -149,7 +149,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Andre,
 >
-> Je vois que Filbleu Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : sur téléphone, en arrivant sur votre site, on voit surtout un grand espace blanc : votre activité n'apparaît qu'en bas de l'écran.
+> Je vois que Filbleu Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, en arrivant sur votre site, on voit surtout un grand espace blanc : votre activité n'apparaît qu'en bas de l'écran.
 >
 > Un visiteur venu d'une annonce risque de repartir avant de comprendre ce que vous faites.
 >
@@ -175,7 +175,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Sebastien,
 >
-> Je vois que Aquitaine Rénovation Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles, depuis un téléphone : sur téléphone, le seul bouton visible en arrivant est « Nos services » : pas de numéro, pas de demande de devis.
+> Je vois que Aquitaine Rénovation Piscine diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, le seul bouton visible en arrivant est « Nos services » : pas de numéro, pas de demande de devis.
 >
 > Vos annonces Google semblent arrêtées depuis un mois : c'est le bon moment pour préparer la saison avec une page qui convertit mieux.
 >
