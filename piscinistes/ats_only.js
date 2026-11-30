@@ -16,7 +16,7 @@ const num = t => { if (/Aucune annonce trouvée/.test(t)) return 0;
     for (const [k, q] of [['total', ''], ['j30', '&preset-date=Last+30+days']]) {
       try {
         await p.goto(`https://adstransparency.google.com/?region=FR&domain=${domain}${q}`, { waitUntil: 'networkidle', timeout: 45000 });
-        await p.waitForTimeout(3500);
+        await p.waitForTimeout(+(process.env.ATS_WAIT || 3500));
         const t = (await p.innerText('body')).replace(/\s+/g, ' ');
         r[k] = num(t);
         if (k === 'total') { const adv = [...t.matchAll(/([A-Za-zÀ-ÿ0-9&' .\-]{3,60}) Validé/g)].map(x => x[1].replace(/^.*?(arrow_drop_down|videocam|down)\s*/, '').trim());
