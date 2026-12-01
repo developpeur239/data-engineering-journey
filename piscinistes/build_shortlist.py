@@ -17,9 +17,10 @@ CONSTATS = {
     "892004417": {
         "nom": "Marc Robin Piscines et Fils", "offre": "site mobile + relance devis",
         "vu": ["Sur ordinateur : téléphone, e-mail, « Demande de devis piscine en ligne » et note Google 4,9 bien visibles.",
-               "Sur mobile : rien de tout ça au premier écran. Seulement un bandeau photo, un menu et un grand titre « Accueil ».",
+               "Sur mobile : rien de tout ça au premier écran. Le numéro et la demande de devis sont cachés dans le menu (3 traits), "
+               "tout en bas d'une longue liste (Maple Spa, actualités, manuel d'utilisation…) — vérifié sur iPhone.",
                "Page d'accueil de 13 écrans de haut."],
-        "email": ["sur téléphone, en arrivant sur votre site, on ne voit ni votre numéro, ni le bouton de demande de devis, ni votre note Google de 4,9, alors que tout est bien visible sur ordinateur",
+        "email": ["sur téléphone, votre numéro et la demande de devis sont cachés dans le menu, tout en bas d'une longue liste : il faut ouvrir le menu puis faire défiler pour vous trouver, alors que tout est bien visible sur ordinateur",
                   "or la majorité des gens qui cliquent sur une annonce Google le font depuis leur téléphone"]},
     "794091561": {
         "nom": "Aquanov Piscines", "offre": "relance automatique des devis",

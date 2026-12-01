@@ -33,7 +33,7 @@ Méthode : 516 piscinistes hors Gironde + 270 en Gironde (API entreprises) → s
 - **Offre à proposer** : site mobile + relance devis
 - **Ce que montrent les captures** :
   - Sur ordinateur : téléphone, e-mail, « Demande de devis piscine en ligne » et note Google 4,9 bien visibles.
-  - Sur mobile : rien de tout ça au premier écran. Seulement un bandeau photo, un menu et un grand titre « Accueil ».
+  - Sur mobile : rien de tout ça au premier écran. Le numéro et la demande de devis sont cachés dans le menu (3 traits), tout en bas d'une longue liste (Maple Spa, actualités, manuel d'utilisation…) — vérifié sur iPhone.
   - Page d'accueil de 13 écrans de haut.
 - **Captures** : `piscinistes/captures/892004417_mobile_ecran1.jpg` · `892004417_ordi_ecran1.jpg`
 
@@ -43,7 +43,7 @@ Méthode : 516 piscinistes hors Gironde + 270 en Gironde (API entreprises) → s
 >
 > Bonjour Francine,
 >
-> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, en arrivant sur votre site, on ne voit ni votre numéro, ni le bouton de demande de devis, ni votre note Google de 4,9, alors que tout est bien visible sur ordinateur.
+> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, votre numéro et la demande de devis sont cachés dans le menu, tout en bas d'une longue liste : il faut ouvrir le menu puis faire défiler pour vous trouver, alors que tout est bien visible sur ordinateur.
 >
 > Or la majorité des gens qui cliquent sur une annonce Google le font depuis leur téléphone.
 >
