@@ -28,6 +28,38 @@
 
 ---
 
+## 1 bis. Suite du parcours (15 captures supplémentaires, de 03:13 à 03:14)
+
+L'onboarding est découpé en **sections nommées** : « Ton profil », « Ton objectif », « Ta projection », puis le prénom de l'utilisatrice pour le questionnaire comportemental. Les losanges de progression en annoncent encore **5 après celui-ci**. Au bout d'environ 3 minutes et d'une **trentaine d'écrans**, l'écran d'abonnement n'est toujours pas atteint.
+
+| # | Écran | Technique utilisée | Ce qu'on en pense |
+|---|---|---|---|
+| 17 | « Sur quoi veux-tu qu'on travaille en priorité ? » : alimentation anti-inflammatoire, cycle et hormones, énergie et sommeil, mouvement, habitudes | **Ici, le poids n'apparaît pas.** Choix unique. | ✅ Bonne formulation, mais un seul choix possible |
+| 18 | « Tenir un programme, c'est dur. Solaia rend ça simple. » Témoignage de « Sarah, 31 ans » avec une photo de femme dans sa cuisine, et la mention « *Témoignage d'utilisatrice. Chaque corps a son rythme. » | Témoignage sur le symptôme prémenstruel. **Photo de type banque d'images, témoignage invérifiable** : contrairement à l'écran 14, aucun lien avec un avis réel. | ⚠️ À ne pas reproduire sans un témoignage réel et consenti |
+| 19 | « Prends-tu un traitement hormonal en ce moment ? » : pilule, stérilet hormonal, traitement SOPK/SMOP, traitement de la ménopause, autre, aucun. « Ça change la façon dont ton corps réagit. On en tient compte. » | La question est bien justifiée auprès de l'utilisatrice. Une donnée de santé de plus, recueillie avant le paiement. | ✅ Bonne explication. Le stérilet au cuivre, réclamé dans un avis, n'est toujours pas proposé |
+| 20 | « Ta projection : tu peux te sentir mieux dès ton prochain cycle. » Courbe « comment tu te sens » sur 3 cycles, avec des creux avant les règles qui s'atténuent. « Estimation fondée sur ce que tu as coché. » | **Graphique de projection personnalisée**, technique classique des tunnels de quiz. Il promet un résultat concret et proche, juste avant le paiement. | ⚠️ **Promesse de résultat santé** non étayée ; la mention prudente reste discrète |
+| 21 | « Questionnaire de profil comportemental : on va découvrir quelle approche fonctionnera le mieux pour toi » | Un **pseudo-test de personnalité** qui valorise l'utilisatrice et ajoute 10 écrans. | 🔶 Voir plus bas |
+| 22-31 | **10 questions à curseur entre deux phrases, sur 4 positions sans milieu neutre** : « Je veux avant tout… », « Atteindre mon objectif… », « J'aimerais mon corps… autant quel que soit mon poids / davantage si j'atteignais mon objectif », « Je pense à mon corps… tout le temps / seulement quand quelque chose me le rappelle », « Ce qui me freine le plus… », « Aller mieux, pour moi, c'est… », « Quand j'avance vers un objectif… ma motivation monte et descend », « Être en bonne santé, c'est… », « Un programme… pourrait m'apprendre quelque chose / ne m'apprendrait rien », « Face à un programme… j'ai besoin d'un cadre / je peux y arriver seule » | **Questions à la manière de Noom.** Voir l'analyse ci-dessous. | ⚠️ Long et orienté |
+
+### Ce que fait réellement le questionnaire comportemental
+1. **Une suite de petits « oui » qui mènent à l'achat.** Plusieurs questions n'ont qu'une réponse naturelle : presque personne ne répond qu'un programme « ne m'apprendrait rien », ou que sa motivation ne faiblit jamais. L'utilisatrice finit par s'entendre dire « j'ai besoin d'un cadre, ma motivation fluctue, un programme peut m'apprendre quelque chose ». C'est exactement l'argument qui justifie ensuite l'abonnement. Ce mécanisme s'appuie sur le besoin de cohérence entre ce qu'on a dit et ce qu'on fait.
+2. **Un temps investi qui retient.** Une dizaine d'écrans de plus avant le prix, ce qui renforce le phénomène reproché dans les avis : le prix n'apparaît qu'« une fois qu'on a entré toutes nos infos ».
+3. **Une segmentation marketing.** Les réponses servent probablement à adapter le texte de l'écran d'abonnement ou des notifications. Rien ne montre qu'elles changent le contenu du programme.
+4. **Un risque de santé.** Les questions sur l'image du corps (« J'aimerais mon corps davantage si j'atteignais mon objectif », « Je pense à mon corps tout le temps ») touchent un sujet sensible pour les personnes ayant des **troubles du comportement alimentaire**. Ces troubles sont plus fréquents chez les femmes atteintes du SOPK, d'après la littérature médicale (à vérifier avec la diététicienne). Aucune orientation n'est prévue pour une utilisatrice qui y répond de façon préoccupante.
+5. **Le curseur à 4 positions oblige à pencher d'un côté.** Il n'existe pas de réponse neutre.
+
+### Pour votre app
+- **Si vous gardez un profil comportemental,** limitez-le à **3 questions qui modifient réellement l'app**, et dites-le :
+  - temps disponible pour cuisiner, qui détermine la complexité des recettes ;
+  - préférence entre un cadre et de la liberté, qui détermine un plan précis ou des suggestions ;
+  - fréquence des rappels souhaitée.
+- **Ne posez pas de questions sur l'image du corps** pendant l'onboarding. Si vous en posez plus tard, prévoyez un message d'orientation vers une aide spécialisée (ligne d'écoute et d'information sur les troubles alimentaires) en cas de réponse préoccupante.
+- **Remplacez la « projection » de bien-être par un aperçu concret de ce qu'elle va recevoir :** « Semaine 1 : ton journal et 5 recettes. Semaine 2 : premiers liens entre tes repas et tes symptômes. Semaine 4 : ton bilan à montrer au médecin. » Promettez des fonctions, pas un résultat de santé.
+- **N'utilisez que des témoignages réels,** avec consentement et prénom, ou bien citez des avis de l'App Store.
+- **Proposez une réponse neutre** sur les curseurs.
+
+---
+
 ## 2. Ce que révèle ce parcours
 
 1. **C'est un « tunnel de quiz »,** le format des apps d'abonnement qui achètent leurs utilisatrices en publicité (le modèle Noom ou BetterMe). L'utilisatrice passe plus de 15 écrans à répondre sur sa santé avant de découvrir le prix. **Plus elle a investi de temps, plus elle a du mal à abandonner.** Cela convertit, mais c'est exactement ce que dénoncent les avis : « ce n'est annoncé qu'à la fin une fois qu'on a entré toutes nos infos ».
