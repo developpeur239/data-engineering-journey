@@ -60,6 +60,43 @@ L'onboarding est découpé en **sections nommées** : « Ton profil », « Ton o
 
 ---
 
+## 1 ter. Fin du parcours avant l'écran d'abonnement (16 captures, de 03:15 à 03:17)
+
+Ces captures arrivent dans l'ordre inverse : il faut les lire de la dernière à la première. Au bout d'environ 6 minutes et de **plus de 45 écrans**, il reste encore 3 étapes annoncées.
+
+| # | Écran | Technique utilisée | Ce qu'on en pense |
+|---|---|---|---|
+| 32 | « Découvre notre scanner de repas » : on choisit un repas exemple, puis on touche « Scanner » (ou « Passer ») | **Démonstration interactive** de la fonction phare. Elle se fait sur un repas exemple, pas sur une photo de son propre repas. | ✅ Excellente idée |
+| 33 | Résultat de la démo : « Salade de lentilles, avocat et roquette ». Score santé 8/10, 520 kcal, protéines, glucides et lipides, « Accord phase lutéale 88 % », « Anti-inflammatoire 85/100 », avec une explication pour chaque note | L'utilisatrice **voit le produit avant de payer** : des scores multiples et des explications pédagogiques. | ✅ Mais ⚠️ des scores précis (« 88 % ») sans méthode connue |
+| 34 | « Et des recettes anti-inflammatoires » : filtres « Ma phase », « Végétarien », « Anti-inflam » ; 3 recettes avec leur temps de préparation | **Aperçu des recettes,** ce qui répond en partie à la plainte « on paie sans voir les recettes ». | ✅ |
+| 35-39 | **« Construction de ton plan… »** avec une barre de chargement, pendant que défilent 5 écrans « Pourquoi Solaia est différente » : « On travaille sur l'inflammation, la cause, pas seulement le chiffre sur la balance », « On change les habitudes », « Aucun aliment n'est interdit », « On classe par effet inflammatoire, pas par les calories », « Si tu craques, on est là » | **Faux temps de calcul :** l'attente donne l'impression qu'un plan sur mesure est en train d'être fabriqué, et elle sert à dérouler les arguments de vente. | ⚠️ Classique et efficace. **Contradiction :** « pas par les calories », alors que la démo du scanner affiche 520 kcal |
+| 40 | « Ce que ton plan vise en premier : 5 % de ton poids, et ton corps change déjà. Une perte de 5 % suffit souvent à faire baisser l'inflammation, améliorer la sensibilité à l'insuline et régulariser les cycles. » Puis « Ton premier palier : de 143 lbs à 136 lbs, autour du 26 janvier » | **Objectif chiffré et daté, calculé à partir des réponses.** Le principe d'une perte modérée de 5 % est cohérent avec les recommandations internationales sur le SOPK. | 🔶 Sur le fond, c'est solide. ⚠️ Une **date de résultat promise** ; le poids revient au premier plan ; les unités restent en livres |
+| 41 | « Tes dernières règles ont commencé quand ? » Calendrier, avec « Je n'ai plus de règles » et « Je ne sais plus » | Les cas des règles absentes et de l'oubli sont prévus. | ✅ À reprendre |
+| 42 | « 9/10 — Neuf femmes sur dix vivent la même chose que toi. … On a fini par te dire que c'était normal. Ça ne l'est pas. Ce n'est pas une fatalité, et ce n'est pas dans ta tête. » | **Reconnaissance émotionnelle** forte, avec une statistique **sans source**. | ⚠️ Le ton est juste ; ne reprendre le chiffre que s'il est sourcé |
+| 43 | « Tes symptômes ne sortent pas de nulle part. Ils suivent ton cycle. » Tableau du jour : « 1er décembre, phase lutéale, règles dans 14 jours », avec ballonnements et brouillard mental « maintenant », acné « dans 5 j », rétention « dans 3 j » | **Aperçu personnalisé** construit à partir de la date des dernières règles. Elle voit « son » tableau de bord. | ✅ Très convaincant. ⚠️ **Il suppose un cycle régulier,** alors que le SOPK se caractérise justement par des cycles irréguliers |
+| 44 | « Chaque jour, des conseils calés sur ta phase » : magnésium ce soir (bananes, amandes), « marche nordique : drainage lymphatique, réduit le ventre », oméga-3 | Exemples concrets de conseils quotidiens. | ⚠️ « Drainage lymphatique, réduit le ventre » : affirmation de bien-être non étayée |
+| 45 | « Tu bouges au moins 30 minutes… » (texte coupé) | Texte probablement animé mot par mot et capturé en cours d'affichage, comme l'écran « Tu as » plus haut. Sinon, c'est un défaut d'affichage. | — |
+| 46 | « Ton sport aussi suit ton cycle » : règles, yoga doux ; phase folliculaire, intensité modérée ; ovulation, HIIT intense ; phase lutéale, doux. « Pour soutenir ton énergie et limiter l'inflammation » | Activité physique **synchronisée avec le cycle**. | ⚠️ Les preuves scientifiques de cette synchronisation sont limitées ; c'est présenté comme une règle |
+| 47 | « Tu portes une montre ou un bracelet connecté ? » | Prépare l'intégration aux montres, qui était **réclamée dans 4 avis**. | ✅ Ils suivent leurs avis |
+
+### Ce que ça change dans l'analyse
+- **Solaia montre bien le produit avant de payer,** sous forme de **démonstration guidée** : scanner sur un repas exemple, recettes, tableau du jour. Ce qui manque, c'est un **usage réel gratuit**. Le reproche « payer sans tester » vise donc l'absence d'essai, pas l'absence d'aperçu.
+- **Leur point faible pour le SOPK : la prédiction des phases repose sur un cycle régulier.** Une utilisatrice atteinte du SOPK qui a des cycles de 45 jours ou irréguliers recevra des prédictions fausses (« règles dans 14 jours », « acné dans 5 j »). **C'est votre meilleure ouverture.**
+- **Plusieurs affirmations sont fragiles :** synchronisation du sport avec le cycle, « réduit le ventre », « 9 femmes sur 10 » sans source, scores précis sans méthode. Un concurrent sourcé et validé par une diététicienne se distinguera nettement.
+
+### Pour votre app
+1. **Reprendre la démonstration interactive,** et aller plus loin : **une première analyse gratuite de son propre repas** pendant l'onboarding, pour qu'elle voie le résultat sur sa vraie assiette.
+2. **Un mode « cycle irrégulier » au cœur du produit :**
+   - ne pas prédire de phase à partir d'un cycle de 28 jours ;
+   - s'appuyer sur ce qu'elle note (symptômes, glaire cervicale, température si elle la mesure, résultats de tests d'ovulation) ;
+   - lui dire honnêtement : « Avec un SOPK, tes cycles peuvent varier : on apprend ton rythme au fil des semaines. »
+3. **Garder l'objectif de 5 % de poids** comme option, en citant la source (les recommandations internationales sur le SOPK). **Sans date promise,** et uniquement si elle a choisi le poids comme objectif.
+4. **Des affirmations sourcées :** une fiche « D'où vient ce conseil ? » derrière chaque recommandation.
+5. **Les écrans de chargement « construction de ton plan » :** acceptables s'ils restent courts. Profitez-en pour dire en clair ce qui est gratuit et ce qui est payant.
+6. **La question sur la montre connectée** sert à préparer l'intégration avec Apple Santé. Utile, mais pas indispensable dans la première version.
+
+---
+
 ## 2. Ce que révèle ce parcours
 
 1. **C'est un « tunnel de quiz »,** le format des apps d'abonnement qui achètent leurs utilisatrices en publicité (le modèle Noom ou BetterMe). L'utilisatrice passe plus de 15 écrans à répondre sur sa santé avant de découvrir le prix. **Plus elle a investi de temps, plus elle a du mal à abandonner.** Cela convertit, mais c'est exactement ce que dénoncent les avis : « ce n'est annoncé qu'à la fin une fois qu'on a entré toutes nos infos ».
@@ -99,7 +136,8 @@ La fenêtre système d'iOS demande la permission de **suivre l'utilisatrice dans
 | Solaia | Votre app |
 |---|---|
 | Prix découvert après plus de 15 écrans | **Au 2e écran :** « Le suivi est gratuit pour toujours. Le plan personnalisé coûte 44,99 € par an, avec 7 jours d'essai. » |
-| Aucun aperçu avant de payer | **À la fin du quiz, un résultat gratuit :** profil, 3 recettes adaptées et une journée type. L'utilisatrice voit la qualité avant de payer, ce que réclament 5 avis Solaia |
+| Une démonstration guidée (repas exemple, recettes, tableau du jour), mais aucun usage réel gratuit | **Un vrai usage gratuit dès l'onboarding :** l'analyse de son propre repas, son profil et 3 recettes adaptées. Puis le suivi reste gratuit pour toujours |
+| Des phases du cycle prédites sur un modèle régulier | **Un mode « cycle irrégulier »** fondé sur ce qu'elle note : c'est le cas normal avec le SOPK |
 | « Perdre du poids » en premier choix, graphique de poids | **Énergie, peau, cycle et digestion d'abord.** Le poids est une option parmi d'autres, sans graphique de poids par défaut |
 | Un seul diagnostic implicite | **Plusieurs choix possibles :** SOPK et endométriose, SOPK et hypothyroïdie… (demandé dans les avis) |
 | Demande de suivi publicitaire au 3e écran | Pas de demande, ou bien tard avec une explication honnête |
