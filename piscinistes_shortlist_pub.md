@@ -12,7 +12,9 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 - **Offre à proposer** : site mobile + relance devis
 - **Ce que montrent les captures** :
   - Sur ordinateur : téléphone, e-mail, « Demande de devis piscine en ligne » et note Google 4,9 bien visibles.
-  - Sur mobile : rien de tout ça au premier écran. Le numéro et la demande de devis sont cachés dans le menu (3 traits), tout en bas d'une longue liste (Maple Spa, actualités, manuel d'utilisation…) — vérifié sur iPhone.
+  - Sur mobile, premier écran : bandeau photo, menu et grand titre « Accueil », sans téléphone ni bouton devis.
+  - Les boutons « Demandez votre devis piscine / spa en ligne » n'apparaissent qu'au 2e écran, après défilement (vérifié sur iPhone).
+  - Le numéro de téléphone n'est accessible que dans le menu (3 traits), tout en bas d'une longue liste (vérifié sur iPhone).
   - Page d'accueil de 13 écrans de haut.
 - **Captures** : `piscinistes/captures/892004417_mobile_ecran1.jpg`, `892004417_ordi_ecran1.jpg`, `892004417_ordi_page.jpg`
 
@@ -22,7 +24,7 @@ Sur 54 sites audités, **9 diffusent des annonces Google** ; 2 écartés (terras
 >
 > Bonjour Francine,
 >
-> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, votre numéro et la demande de devis sont cachés dans le menu, tout en bas d'une longue liste : il faut ouvrir le menu puis faire défiler pour vous trouver, alors que tout est bien visible sur ordinateur.
+> Je vois que Marc Robin Piscines et Fils diffuse des annonces sur Google. J'ai ouvert votre site comme le ferait un client qui clique sur l'une d'elles : sur téléphone, le premier écran n'affiche qu'une photo et le titre « Accueil » ; il faut faire défiler pour trouver le bouton de devis, et votre numéro n'apparaît qu'en ouvrant le menu, tout en bas de la liste, alors que tout est bien visible sur ordinateur.
 >
 > Or la majorité des gens qui cliquent sur une annonce Google le font depuis leur téléphone.
 >
