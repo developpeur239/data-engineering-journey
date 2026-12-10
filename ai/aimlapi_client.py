@@ -21,6 +21,6 @@ if __name__ == "__main__":
     resp = get_client().chat.completions.create(
         model=DEFAULT_MODEL,
         messages=[{"role": "user", "content": "Say hello"}],
-        max_tokens=16,
+        max_tokens=512,
     )
     print(resp.choices[0].message.content)
